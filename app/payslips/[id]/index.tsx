@@ -1,16 +1,36 @@
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { useAppSelector } from "@/store/hooks";
+import { Directory, File, Paths } from "expo-file-system";
 import { Image } from "expo-image";
 import { Stack, useLocalSearchParams } from "expo-router";
+import * as Sharing from "expo-sharing";
 import React from "react";
-import { StyleSheet } from "react-native";
+import { Pressable, StyleSheet, Text } from "react-native";
 
 export default function PayslipDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const payslip = useAppSelector((state) =>
     state.payslips.list.find((p) => p.id === id),
   );
+
+  const handleDownload = async (fileUri: string) => {
+    try {
+      const destination = new Directory(Paths.cache, "payslips");
+      if (!destination.exists) {
+        destination.create();
+      }
+      const downloadFile = await File.downloadFileAsync(fileUri, destination, {
+        idempotent: true,
+      });
+
+      if (downloadFile) {
+        await Sharing.shareAsync(downloadFile.uri);
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   if (!payslip) {
     return (
@@ -34,12 +54,18 @@ export default function PayslipDetailScreen() {
             {fromDate} - {toDate}
           </ThemedText>
 
+          <ThemedText type="defaultSemiBold">Title</ThemedText>
+          <ThemedText style={styles.detailText}>{payslip.title}</ThemedText>
+
           <ThemedView style={styles.imageContainer}>
             <Image
               source={payslip.file}
               style={[styles.payslipImage, { contentMode: "contain" } as any]}
             />
           </ThemedView>
+          <Pressable onPress={() => handleDownload(payslip.fileUri)}>
+            <Text>Download</Text>
+          </Pressable>
         </ThemedView>
       </ThemedView>
     </ThemedView>
