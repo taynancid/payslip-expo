@@ -23,7 +23,7 @@ export default function PayslipListScreen() {
         onPress={() => router.push(`/payslips/${item.id}`)}
       >
         <ThemedView style={styles.payslipInfo}>
-          <ThemedText type="defaultSemiBold">Payslip Period</ThemedText>
+          <ThemedText type="defaultSemiBold">{item.title}</ThemedText>
           <ThemedText style={styles.dateRange}>
             {fromDate} - {toDate}
           </ThemedText>
