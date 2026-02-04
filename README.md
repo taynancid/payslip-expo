@@ -1,50 +1,76 @@
-# Welcome to your Expo app 👋
+# Payslip List App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A modern React Native application to view, search, sort, and preview payslips. Built with **Expo** and **Redux Toolkit**.
 
-## Get started
+## 🚀 Tech Stack & Design Choices
 
-1. Install dependencies
+- **Expo (SDK 54)**: Chosen for its robust development ecosystem and simplified native module management, allowing for fast iteration.
+- **Expo Router**: Implements file-based routing, making navigation intuitive and easy to scale.
+- **Redux Toolkit**: Manages global state for payslips. RTK was chosen to reduce boilerplate and provide a predictable state container.
+- **Luxon**: Used for precise date formatting and manipulation across different locales.
+- **React Native WebView**: Integrated with Google Docs Viewer to provide a reliable PDF preview without needing specialized PDF libraries on the device.
+- **Expo File System & Sharing**: Enables downloading PDF files to the device's cache and triggering native share sheets.
+- **Jest & React Native Testing Library**: Ensures reliability through unit and integration testing.
+
+## � Folder Structure
+
+```text
+.
+├── app/                  # Main application screens (Expo Router)
+│   ├── payslips/         # Payslip list and detail screens
+│   ├── _layout.tsx       # Root layout configuration
+├── assets/               # Local images, fonts, and static files
+├── components/           # Shared UI components
+│   ├── search-bar.tsx    # Reusable SearchBar component
+│   ├── sort-modal.tsx    # Sorting modal component
+│   └── themed-text.tsx   # Custom themed typography
+├── constants/            # Global theme, colors, and font settings
+├── hooks/                # Custom React hooks (theming, state, etc.)
+├── store/                # Redux state management (slices and hooks)
+├── ui/                   # Decoupled style files for screens
+├── utils/                # Helper functions and test utilities
+└── annotations.md        # Project roadmap and future tasks
+```
+
+## �🛠 Prerequisites
+
+Before running the project, ensure you have the following installed:
+
+- [Node.js](https://nodejs.org/) (LTS)
+- npm or yarn
+- [Expo Go](https://expo.dev/go) app (for mobile testing) OR a configured [iOS/Android environment](https://docs.expo.dev/workflow/ios-android/) for development builds.
+
+## 🏃 How to Run
+
+1. **Clone and Install Dependencies**:
 
    ```bash
+   git clone <repository-url>
+   cd paysliplist
    npm install
    ```
 
-2. Start the app
+2. **Start the Development Server**:
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+3. **Run on specific platforms**:
+   - **iOS**: Press `i` in the terminal or run `npm run ios`
+   - **Android**: Press `a` in the terminal or run `npm run android`
+   - **Web**: Run `npm run web`
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+4. **Run Tests**:
+   ```bash
+   npm run test
+   ```
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## ⚠️ Known Limitations & Future Improvements
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **Offline Preview**: The current PDF preview depends on the Google Docs Viewer (requires internet). **Future improvement**: Implement a native PDF renderer for offline support. Also it's only possible to view PDF files, it needs to be modified to be able to preview images as well.
+- **Data Persistence**: Payslip data is currently reset on app reload. **Future improvement**: Integrate `redux-persist` or a local database like SQLite to save data offline.
+- **Filter Improvement**: when coupled with a external database, it would be good to add debounce for the search bar, and also improve the filter modal UI/UX for future options.
+- **API Integration**: The app uses mock data. **Future improvement**: Connect to a real backend using React-Query for live data hauling and error handling.
+- **UX Polish**: Add skeleton loaders during PDF loading and a progress indicator for file downloads.
+- **Accessibility**: While using semantic components, a full WCAG audit and implementation of ARIA labels would improve inclusivity.
