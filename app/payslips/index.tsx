@@ -3,18 +3,12 @@ import { SortModal } from "@/components/sort-modal";
 import { ThemedText } from "@/components/themed-text";
 import { useThemeColor } from "@/hooks/use-theme-color";
 import { useAppSelector } from "@/store/hooks";
-import { Payslip } from "@/store/payslipsSlice";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { DateTime } from "luxon";
 import { useMemo, useState } from "react";
-import {
-  FlatList,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  View,
-} from "react-native";
+import { FlatList, Pressable, ScrollView, View } from "react-native";
+import { styles } from "./styles";
 
 export default function PayslipListScreen() {
   const payslips = useAppSelector((state) => state.payslips.list);
@@ -115,69 +109,3 @@ export default function PayslipListScreen() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-  },
-  searchContainer: {
-    flex: 1,
-    marginRight: 10,
-  },
-  funnelButton: {
-    backgroundColor: "#f0f0f0",
-    padding: 10,
-    borderRadius: 12,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  listScrollContent: {
-    paddingBottom: 20,
-  },
-  flatListContent: {
-    paddingBottom: 20,
-  },
-  payslipItem: {
-    flexDirection: "row",
-    paddingVertical: 16,
-    paddingHorizontal: 16,
-    justifyContent: "space-between",
-    alignItems: "center",
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    marginHorizontal: 10,
-    marginVertical: 8,
-    borderWidth: 1,
-    borderColor: "#ccc",
-    shadowColor: "#000",
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  payslipInfo: {},
-  arrowContainer: {
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  dateRange: {
-    opacity: 0.7,
-    marginTop: 4,
-  },
-  emptyContainer: {
-    padding: 40,
-    alignItems: "center",
-  },
-  emptyText: {
-    opacity: 0.5,
-  },
-});
