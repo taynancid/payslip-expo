@@ -1,83 +1,88 @@
-import ParallaxScrollView from "@/components/parallax-scroll-view";
 import { ThemedText } from "@/components/themed-text";
-import { ThemedView } from "@/components/themed-view";
 import { useAppSelector } from "@/store/hooks";
 import { Payslip } from "@/store/payslipsSlice";
 import { Ionicons } from "@expo/vector-icons";
-import { Image } from "expo-image";
 import { useRouter } from "expo-router";
-import React from "react";
-import { FlatList, StyleSheet, TouchableOpacity } from "react-native";
+import { DateTime } from "luxon";
+import {
+  FlatList,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
 
 export default function PayslipListScreen() {
   const payslips = useAppSelector((state) => state.payslips.list);
   const router = useRouter();
 
   const renderItem = ({ item }: { item: Payslip }) => {
-    const fromDate = new Date(item.fromDate).toLocaleDateString();
-    const toDate = new Date(item.toDate).toLocaleDateString();
+    const fromDate = DateTime.fromISO(item.fromDate).toFormat("MM-dd-yyyy");
+    const toDate = DateTime.fromISO(item.toDate).toFormat("MM-dd-yyyy");
 
     return (
-      <TouchableOpacity
+      <Pressable
         style={styles.payslipItem}
         onPress={() => router.push(`/payslips/${item.id}`)}
       >
-        <ThemedView style={styles.payslipInfo}>
-          <ThemedText type="defaultSemiBold">{item.title}</ThemedText>
-          <ThemedText style={styles.dateRange}>
-            {fromDate} - {toDate}
-          </ThemedText>
-        </ThemedView>
-        <Ionicons name="chevron-forward" size={24} color="#ccc" />
-      </TouchableOpacity>
+        <>
+          <View style={styles.payslipInfo}>
+            <ThemedText type="defaultSemiBold">{item.title}</ThemedText>
+            <ThemedText style={styles.dateRange}>
+              {fromDate} - {toDate}
+            </ThemedText>
+          </View>
+          <View style={styles.arrowContainer}>
+            <Ionicons name="chevron-forward" size={24} color="#ccc" />
+          </View>
+        </>
+      </Pressable>
     );
   };
 
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: "#A1CEDC", dark: "#1D3D47" }}
-      headerImage={
-        <Image
-          source={require("@/assets/images/partial-react-logo.png")}
-          style={styles.reactLogo}
-        />
-      }
-    >
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Your Payslips</ThemedText>
-      </ThemedView>
-
+    <ScrollView style={styles.listContainer}>
       <FlatList
         data={payslips}
         keyExtractor={(item) => item.id}
         renderItem={renderItem}
         scrollEnabled={false} // Since it's inside ParallaxScrollView
         contentContainerStyle={styles.listContainer}
-        ItemSeparatorComponent={() => <ThemedView style={styles.separator} />}
       />
-    </ParallaxScrollView>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    marginVertical: 16,
-  },
   listContainer: {
     paddingBottom: 20,
+    backgroundColor: "#fff",
   },
   payslipItem: {
     flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
     paddingVertical: 16,
-    paddingHorizontal: 8,
+    paddingHorizontal: 16,
+    justifyContent: "space-between",
+    alignItems: "center",
+    backgroundColor: "#fff",
+    borderRadius: 12,
+    marginHorizontal: 10,
+    marginVertical: 8,
+    borderWidth: 1,
+    borderColor: "#ccc",
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
   },
-  payslipInfo: {
-    flex: 1,
+  payslipInfo: {},
+  arrowContainer: {
+    alignItems: "center",
+    justifyContent: "center",
   },
   dateRange: {
     opacity: 0.7,

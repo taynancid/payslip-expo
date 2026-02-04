@@ -1,12 +1,11 @@
 import { ThemedText } from "@/components/themed-text";
-import { ThemedView } from "@/components/themed-view";
 import { useAppSelector } from "@/store/hooks";
 import { Directory, File, Paths } from "expo-file-system";
 import { Image } from "expo-image";
 import { Stack, useLocalSearchParams } from "expo-router";
 import * as Sharing from "expo-sharing";
-import React from "react";
-import { Pressable, StyleSheet, Text } from "react-native";
+import { DateTime } from "luxon";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 export default function PayslipDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -34,41 +33,42 @@ export default function PayslipDetailScreen() {
 
   if (!payslip) {
     return (
-      <ThemedView style={styles.container}>
+      <View style={styles.container}>
         <ThemedText>Payslip not found</ThemedText>
-      </ThemedView>
+      </View>
     );
   }
 
-  const fromDate = new Date(payslip.fromDate).toLocaleDateString();
-  const toDate = new Date(payslip.toDate).toLocaleDateString();
+  const fromDate = DateTime.fromISO(payslip.fromDate).toFormat("MM-dd-yyyy");
+  const toDate = DateTime.fromISO(payslip.toDate).toFormat("MM-dd-yyyy");
 
   return (
-    <ThemedView style={styles.container}>
+    <View style={styles.container}>
       <Stack.Screen options={{ title: `Payslip ${id}` }} />
-      <ThemedView style={styles.content}>
-        <ThemedText type="title">Detail View</ThemedText>
-        <ThemedView style={styles.card}>
-          <ThemedText type="defaultSemiBold">Period</ThemedText>
-          <ThemedText style={styles.detailText}>
-            {fromDate} - {toDate}
-          </ThemedText>
+      <ScrollView>
+        <View style={styles.content}>
+          <View style={styles.card}>
+            <ThemedText type="defaultSemiBold">Period</ThemedText>
+            <ThemedText style={styles.detailText}>
+              {fromDate} - {toDate}
+            </ThemedText>
 
-          <ThemedText type="defaultSemiBold">Title</ThemedText>
-          <ThemedText style={styles.detailText}>{payslip.title}</ThemedText>
+            <ThemedText type="defaultSemiBold">Title</ThemedText>
+            <ThemedText style={styles.detailText}>{payslip.title}</ThemedText>
 
-          <ThemedView style={styles.imageContainer}>
-            <Image
-              source={payslip.file}
-              style={[styles.payslipImage, { contentMode: "contain" } as any]}
-            />
-          </ThemedView>
-          <Pressable onPress={() => handleDownload(payslip.fileUri)}>
-            <Text>Download</Text>
-          </Pressable>
-        </ThemedView>
-      </ThemedView>
-    </ThemedView>
+            <View style={styles.imageContainer}>
+              <Image
+                source={payslip.file}
+                style={[styles.payslipImage, { contentMode: "contain" } as any]}
+              />
+            </View>
+            <Pressable onPress={() => handleDownload(payslip.fileUri)}>
+              <Text>Download</Text>
+            </Pressable>
+          </View>
+        </View>
+      </ScrollView>
+    </View>
   );
 }
 
