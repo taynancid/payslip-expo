@@ -3,12 +3,12 @@ import { SortModal } from "@/components/sort-modal";
 import { ThemedText } from "@/components/themed-text";
 import { useThemeColor } from "@/hooks/use-theme-color";
 import { useAppSelector } from "@/store/hooks";
+import { styles } from "@/ui/payslips.styles";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { DateTime } from "luxon";
 import { useMemo, useState } from "react";
 import { FlatList, Pressable, ScrollView, View } from "react-native";
-import { styles } from "./styles";
 
 export default function PayslipListScreen() {
   const payslips = useAppSelector((state) => state.payslips.list);

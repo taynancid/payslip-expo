@@ -1,10 +1,11 @@
 import { ThemedText } from "@/components/themed-text";
 import { useAppSelector } from "@/store/hooks";
+import { styles } from "@/ui/payslips.[id].styles";
 import { Directory, File, Paths } from "expo-file-system";
 import { Stack, useLocalSearchParams } from "expo-router";
 import * as Sharing from "expo-sharing";
 import { DateTime } from "luxon";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { WebView } from "react-native-webview";
 
 export default function PayslipDetailScreen() {
@@ -86,34 +87,3 @@ export default function PayslipDetailScreen() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  content: {
-    padding: 20,
-    gap: 16,
-  },
-  card: {
-    padding: 16,
-    borderRadius: 12,
-    backgroundColor: "rgba(150, 150, 150, 0.1)",
-    gap: 8,
-  },
-  detailText: {
-    fontSize: 16,
-    opacity: 0.8,
-  },
-  imageContainer: {
-    height: 300,
-    width: "100%",
-    backgroundColor: "#fff",
-    borderRadius: 8,
-    overflow: "hidden",
-  },
-  payslipImage: {
-    flex: 1,
-    width: "100%",
-  },
-});
