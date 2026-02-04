@@ -1,17 +1,20 @@
 import { ThemedText } from "@/components/themed-text";
 import { useAppSelector } from "@/store/hooks";
 import { Directory, File, Paths } from "expo-file-system";
-import { Image } from "expo-image";
 import { Stack, useLocalSearchParams } from "expo-router";
 import * as Sharing from "expo-sharing";
 import { DateTime } from "luxon";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { WebView } from "react-native-webview";
 
 export default function PayslipDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const payslip = useAppSelector((state) =>
     state.payslips.list.find((p) => p.id === id),
   );
+
+  const encodedPdfUrl = encodeURIComponent(payslip?.fileUri || "");
+  const googleViewerUrl = `https://docs.google.com/viewer?url=${encodedPdfUrl}`;
 
   const handleDownload = async (fileUri: string) => {
     try {
@@ -56,15 +59,27 @@ export default function PayslipDetailScreen() {
             <ThemedText type="defaultSemiBold">Title</ThemedText>
             <ThemedText style={styles.detailText}>{payslip.title}</ThemedText>
 
-            <View style={styles.imageContainer}>
-              <Image
-                source={payslip.file}
-                style={[styles.payslipImage, { contentMode: "contain" } as any]}
-              />
-            </View>
-            <Pressable onPress={() => handleDownload(payslip.fileUri)}>
-              <Text>Download</Text>
-            </Pressable>
+            {payslip.fileUri && (
+              <>
+                <ThemedText type="defaultSemiBold">File Preview</ThemedText>
+                <View style={styles.imageContainer}>
+                  <WebView
+                    source={{ uri: googleViewerUrl }}
+                    style={styles.payslipImage}
+                    originWhitelist={["*"]}
+                    scalesPageToFit
+                    javaScriptEnabled={true}
+                    domStorageEnabled={true}
+                    bounces={false}
+                    showsVerticalScrollIndicator={false}
+                    showsHorizontalScrollIndicator={false}
+                  />
+                </View>
+                <Pressable onPress={() => handleDownload(payslip.fileUri)}>
+                  <Text>Download</Text>
+                </Pressable>
+              </>
+            )}
           </View>
         </View>
       </ScrollView>
@@ -91,7 +106,6 @@ const styles = StyleSheet.create({
     opacity: 0.8,
   },
   imageContainer: {
-    marginTop: 20,
     height: 300,
     width: "100%",
     backgroundColor: "#fff",
